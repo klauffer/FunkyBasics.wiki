@@ -8,13 +8,41 @@ Install the package via NuGet first:
 ## Code Examples
 
 ### BooleanResult
+
+#### Basic Matching on True
+
 ```csharp
 var booleanResult = new BooleanResult.True();
 var myString = booleanResult.Match(() => "I'll return this value", () => "I won't return this value");
 ```
 
+#### Basic Matching on False
+
+```csharp
+var booleanResult = new BooleanResult.False();
+var myString = booleanResult.Match(() => "I won't return this value", () => "I'll return this value");
+```
+
 ### MaybeResult
+
+#### Basic Matching on the Just Case
+
 ```csharp
 var maybeResult = new MaybeResult<string>.Just("I'll return this value");
 var myString = maybeResult.Match("I won't return this value", x => x);
+```
+
+#### Basic Matching on the Nothing Case
+
+```csharp
+var maybeResult = new MaybeResult<string>.Nothing();
+var myString = maybeResult.Match("I'll return this value", x => x);
+```
+
+#### using the Functor method(Select) to Map Result
+
+```csharp
+var maybeResult = new MaybeResult<bool>.Just(true);
+MaybeResult<string> mappedResult = maybeResult.Select(x => x ? "Correct Answer" : "Incorrect Answer");
+var answer = mappedResult.Match("Another Incorrect Answer", x => x);
 ```
